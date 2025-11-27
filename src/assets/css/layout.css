@@ -1,340 +1,395 @@
-/* Thiết lập biến màu sắc chung */
+/* =====================================================================
+  1. CẤU TRÚC & BIẾN CSS (ĐÃ TINH CHỈNH CUỐI CÙNG)
+===================================================================== */
 :root {
-  --primary-color: #007bff; /* Xanh dương chủ đạo */
-  --secondary-color: #f0f2f5; /* Nền nhẹ nhàng */
-  --header-bg-light: #e6f0ff; /* MÀU XANH NHẠT CHO HEADER */
-  --admin-color: #dc3545;
-  --login-color: #28a745;
-  --text-dark: #333;
-  --text-light: #ffffff;
-  --footer-bg: #343a40;
+  /* Màu sắc Chủ đạo: Gradient Đỏ-Cam Tươi và Nổi bật hơn */
+  --color-primary-start: #ff7551; /* Đỏ Cam Sáng */
+  --color-primary-end: #e53982; /* Hồng Magenta Đậm */
+  --color-accent: #3498db;
+
+  --color-text-dark: #222222;
+  --color-text-light: #ffffff;
+  --color-background: #f0f2f5;
+
+  /* Spacing & Kích thước */
+  --spacing-sm: 10px;
+  --spacing-md: 20px;
+  --spacing-lg: 40px;
+  --header-height: 90px;
+
+  /* Hiệu ứng MỚI: Neumorphism Shadow (TINH TẾ VÀ SÂU HƠN) */
+  --transition-speed: 0.3s;
+  /* Bóng Neumorphism chính: Sáng hơn và tối hơn hòa quyện */
+  --shadow-soft: 8px 8px 20px rgba(174, 174, 192, 0.4), -8px -8px 20px #ffffff;
+  /* Bóng khi nhấn xuống */
+  --shadow-inset: inset 2px 2px 5px rgba(0, 0, 0, 0.1),
+    inset -2px -2px 5px #ffffff;
+  --shadow-header: 0 6px 20px rgba(0, 0, 0, 0.1); /* Đổ bóng Header rõ nét hơn */
 }
 
-/* Thiết lập cơ bản cho toàn bộ trang */
-body {
-  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+/* ============================================
+  2. RESET & GLOBAL
+============================================ */
+* {
   margin: 0;
   padding: 0;
-  background-color: var(--secondary-color);
-  color: var(--text-dark);
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif; /* Đảm bảo font Poppins được ưu tiên */
+}
+
+body {
+  background: var(--color-background);
+  color: var(--color-text-dark);
+  line-height: 1.6;
+  transition: background-color var(--transition-speed);
 }
 
 a {
   text-decoration: none;
-  color: inherit;
-  transition: color 0.3s ease; /* Hiệu ứng chuyển màu link */
+  color: var(--color-text-dark);
+  transition: all var(--transition-speed) ease;
 }
 
-/* ---------------- HEADER & BANNER ---------------- */
-
-.header {
-  background-color: var(--header-bg-light); /* Màu xanh nhạt */
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08); /* Bóng đổ tinh tế */
-}
-
-.banner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 10px 20px;
-}
-
-/* Khu vực Logo */
-.banner > div:nth-child(2) {
-  flex-grow: 1;
-  text-align: center;
-}
-
-/* Điều chỉnh kích thước Logo */
-.banner img {
-  width: 380px;
-  height: auto;
-  margin: 0 30px;
-  vertical-align: middle;
-}
-
-/* Khu vực tìm kiếm (Chỉ là chữ "Tìm kiếm" trong JSX gốc) */
-/* Cần thay thế bằng khung tìm kiếm thực tế để áp dụng CSS bên dưới */
-.banner > div:last-child {
-  width: 150px;
-  text-align: right;
-  font-weight: 600;
-  color: #555;
-}
-
-/* ---------------- MENU DỌC BÊN TRÁI (CHÍNH) ---------------- */
-
-#divmenutrai {
-  width: 250px;
-  background-color: var(--header-bg-light); /* Giữ màu header */
-  padding-right: 15px;
-}
-
-.menutrai {
+ul {
   list-style: none;
-  padding: 0;
-  margin: 0;
 }
 
-.menutrai li a {
-  display: flex;
-  align-items: center;
-  padding: 12px 15px;
-  color: var(--text-dark);
-  font-weight: 500;
-  transition: all 0.3s ease; /* Tăng thời gian chuyển động */
-  border-left: 3px solid transparent;
-  position: relative;
+/* =====================================================================
+  3. HEADER: GLASSMORPHISM & STICKY
+===================================================================== */
+.header {
+  width: 100%;
+  /* Glassmorphism Tinh tế */
+  background: rgba(255, 255, 255, 0.98); /* Độ trong suốt rất thấp */
+  backdrop-filter: blur(15px); /* Tăng độ mờ */
+  -webkit-backdrop-filter: blur(15px);
+  border-bottom: none; /* Loại bỏ border-bottom, chỉ dùng shadow */
+  box-shadow: var(--shadow-header);
+  /* Sticky */
+  position: sticky;
+  top: 0;
+  z-index: 9999;
 }
 
-.menutrai li a:hover {
-  background-color: #e9ecef;
-  color: var(--primary-color);
-  border-left: 3px solid var(--primary-color);
-  transform: translateX(5px); /* Hiệu ứng dịch chuyển nhẹ */
-}
-
-/* ---------------- THANH ĐIỀU HƯỚNG NGANG (NAVBAR) ---------------- */
-
-.menubar {
-  height: auto;
-  background-color: var(--primary-color);
-  padding: 0 20px;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15); /* Bóng đổ dưới navbar */
+/* ------------------------------------
+  3.1 TOP BAR - Gradient
+------------------------------------ */
+.topbar {
+  background: linear-gradient(
+    135deg,
+    /* Góc nghiêng hiện đại hơn */ var(--color-primary-start),
+    var(--color-primary-end)
+  );
+  padding: 10px var(--spacing-lg); /* Tăng padding dọc */
 }
 
 .topnav-list {
-  list-style: none;
-  padding: 0;
-  margin: 0;
   display: flex;
   justify-content: flex-end;
-  max-width: 1200px;
-  margin: 0 auto;
+  gap: var(--spacing-md);
 }
 
-.topnav-list li {
-  margin: 0 0;
-}
-
-.nav-link {
-  display: block;
-  padding: 10px 15px;
-  text-decoration: none;
-  color: var(--text-light);
-  font-weight: 600;
-  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
-  text-transform: uppercase;
-  font-size: 0.9em;
-}
-
-.nav-link:hover {
-  background-color: #0056b3;
-  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.3);
-  transform: translateY(-2px); /* Hiệu ứng nổi */
-}
-
-/* Định kiểu riêng cho các mục Đăng nhập/Quản lý */
-.topnav-list .admin-link {
-  background-color: var(--admin-color);
-}
-
-.topnav-list .admin-link:hover {
-  background-color: #c82333;
-}
-
-.topnav-list .login-link {
-  background-color: var(--login-color);
-}
-
-.topnav-list .login-link:hover {
-  background-color: #218838;
-}
-
-/* ---------------- BODY CONTENT ---------------- */
-
-.outlet-container {
-  max-width: 1200px;
-  margin: 20px auto;
-  padding: 20px;
-  background-color: var(--text-light);
-  min-height: 500px;
-  border-radius: 8px;
-  box-shadow: 0 0 15px rgba(0, 0, 0, 0.08); /* Bóng đổ cho khung nội dung */
-}
-
-/* ---------------- FOOTER ---------------- */
-
-.footer {
-  background-color: var(--footer-bg);
-  color: #e9ecef;
-  padding: 40px 20px 20px;
-  margin-top: 30px;
-}
-
-.footer-container {
-  display: flex;
-  justify-content: space-around;
-  max-width: 1200px;
-  margin: 0 auto;
-  flex-wrap: wrap;
-}
-
-.footer-section {
-  width: 28%;
-  margin-bottom: 20px;
-}
-
-.footer-section h3 {
-  color: var(--primary-color);
-  border-bottom: 2px solid var(--primary-color);
-  padding-bottom: 10px;
-  margin-bottom: 20px;
-  font-weight: 600;
-}
-
-.footer-section ul {
-  list-style: none;
-  padding: 0;
-}
-
-.footer-section ul li {
-  margin-bottom: 10px;
-  line-height: 1.5;
-  font-size: 0.95em;
-}
-
-.footer-section a {
-  color: #adb5bd;
-  transition: color 0.3s, padding-left 0.3s;
-}
-
-.footer-section a:hover {
-  color: var(--text-light);
-  padding-left: 5px; /* Hiệu ứng dịch chuyển nhẹ */
-}
-
-.footer-bottom {
-  text-align: center;
-  padding-top: 20px;
-  border-top: 1px solid #495057;
-  margin-top: 20px;
-  font-size: 0.8em;
-  color: #adb5bd;
-}
-
-/* ---------------- KHU VỰC TÌM KIẾM (HIỆU ỨNG XUNG QUANH) ---------------- */
-
-.search-container {
-  /* Nếu bạn thay thế div "Tìm kiếm" bằng cấu trúc tìm kiếm, hãy dùng class này */
-  width: 250px;
-  display: flex;
+.topnav-list li a {
+  color: var(--color-text-light);
+  font-size: 14px;
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.5px;
+  display: flex; /* Dùng flex để căn icon và chữ */
   align-items: center;
-  justify-content: flex-end;
-  /* Hiệu ứng xung quanh */
-  padding: 5px;
-  border-radius: 30px;
-  transition: all 0.3s ease-in-out;
 }
 
-.search-container:hover {
-  box-shadow: 0 4px 15px rgba(0, 123, 255, 0.3); /* Bóng đổ khi hover */
-  border: 1px solid var(--primary-color);
+.topnav-list li a:hover {
+  color: var(--color-background);
+  text-shadow: 0 0 8px rgba(255, 255, 255, 0.8); /* Tăng hiệu ứng sáng */
+}
+
+.topnav-list i {
+  font-size: 18px;
+  margin-right: 6px;
+  color: var(--color-background); /* Icon trắng rõ nét hơn */
+}
+
+/* ------------------------------------
+  3.2 BANNER (Logo, Menu, Search)
+------------------------------------ */
+.banner {
+  display: grid;
+  grid-template-columns: 1.2fr 2.5fr 1.3fr;
+  align-items: center;
+  gap: var(--spacing-md);
+  padding: 15px var(--spacing-lg);
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.logo {
+  height: var(--header-height);
+  width: auto;
+  object-fit: contain;
+  transition: transform 0.3s, box-shadow 0.3s;
+  /* Thêm bóng Neumorphism nhẹ cho logo */
+  border-radius: 10px;
+  box-shadow: var(--shadow-soft);
+}
+
+.logo:hover {
+  transform: scale(1.05); /* Tăng hiệu ứng hover */
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+}
+
+/* ------------------------------------
+  3.3 MENU Chính (SỬA LỖI DÍNH CHỮ VÀ LÀM ĐẸP)
+------------------------------------ */
+#divmenutrai {
+  display: flex !important;
+  justify-content: center !important;
+}
+
+#menutrai ul.menutrai {
+  display: flex !important;
+  justify-content: space-between !important;
+  width: 100% !important;
+  max-width: 800px !important; /* Tăng max-width để menu rộng rãi hơn */
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+/* Class chia đều không gian cho các mục menu */
+#menutrai ul.menutrai li.menutrai-list__item {
+  flex: 1 !important;
+  text-align: center !important;
+  padding: 0 18px !important; /* Tăng padding lên 18px để cách xa nhau tối đa */
+  white-space: nowrap;
+}
+
+#menutrai ul.menutrai li.menutrai-list__item a.menutrai-link {
+  display: block !important;
+  position: relative !important;
+  font-size: 16px !important;
+  font-weight: 600 !important; /* Giảm độ đậm chữ một chút, hiện đại hơn */
+  padding: 12px 0 !important;
+  letter-spacing: 1px !important;
+}
+
+.menutrai-link:hover {
+  color: var(--color-primary-end);
+  transform: translateY(-2px);
+}
+
+/* Hiệu ứng gạch dưới "Laser Line" Gradient */
+.menutrai-link::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 0px;
+  width: 0;
+  height: 4px;
+  background: linear-gradient(
+    90deg,
+    var(--color-primary-start),
+    var(--color-primary-end)
+  );
+  border-radius: 4px;
+  transition: width 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 0.4s; /* Curve mượt hơn */
+}
+
+.menutrai-link:hover::after {
+  width: 95%; /* Dài gần hết */
+}
+
+/* ------------------------------------
+  3.4 SEARCH BAR - Soft UI/Neumorphism (TINH CHỈNH CUỐI CÙNG)
+------------------------------------ */
+.search-container {
+  display: flex;
+  justify-content: flex-end;
 }
 
 .search-form {
   display: flex;
-  border: 2px solid #ccc;
-  border-radius: 25px;
-  overflow: hidden;
-  height: 40px;
-  transition: border-color 0.3s, box-shadow 0.3s;
+  align-items: center;
+  background: var(--color-background);
+  border-radius: 40px;
+  padding: 5px 8px;
+  max-width: 350px;
+  width: 100%;
+  box-shadow: var(--shadow-soft); /* Bóng mặc định */
+  border: none;
+  transition: box-shadow var(--transition-speed),
+    transform var(--transition-speed);
 }
 
 .search-form:focus-within {
-  border-color: var(--primary-color);
-  box-shadow: 0 0 8px rgba(0, 123, 255, 0.5);
+  box-shadow: var(--shadow-inset); /* Hiệu ứng nhấn xuống rất rõ nét */
+  transform: scale(0.99); /* Nhấn chìm nhẹ */
 }
 
 .search-input {
   border: none;
-  padding: 0 15px;
-  flex-grow: 1;
   outline: none;
-  font-size: 1em;
+  font-size: 15px;
+  padding: 8px;
+  flex: 1;
+  background: transparent;
 }
 
 .search-button {
-  background-color: var(--primary-color);
-  color: white;
+  background: linear-gradient(
+    140deg,
+    var(--color-primary-start),
+    var(--color-primary-end)
+  );
   border: none;
-  padding: 0 15px;
+  padding: 12px; /* Tăng padding nút */
+  border-radius: 50%;
+  color: var(--color-text-light);
+  font-size: 16px;
   cursor: pointer;
-  transition: background-color 0.2s, transform 0.1s;
-  font-size: 1.2em;
-  line-height: 1;
+  box-shadow: 0 8px 25px rgba(255, 65, 108, 0.5);
+  transition: transform 0.3s, box-shadow 0.3s;
 }
 
 .search-button:hover {
-  background-color: #0056b3;
+  transform: scale(1.18) rotate(3deg); /* Tăng hiệu ứng nổi bật */
+  box-shadow: 0 10px 30px rgba(255, 65, 108, 0.7);
 }
 
-.search-button:active {
-  transform: scale(0.95);
+/* =====================================================================
+  4. CONTENT & OUTLET
+===================================================================== */
+.outlet-container {
+  max-width: 1400px;
+  margin: var(--spacing-lg) auto;
+  padding: 0 var(--spacing-lg);
+  min-height: 60vh;
 }
 
-/* ---------------- RESPONSIVE CƠ BẢN ---------------- */
+/* =====================================================================
+  5. FOOTER: DARK MODE & TYPOGRAPHY
+===================================================================== */
+.footer-clothing {
+  background: var(--color-dark-bg);
+  color: #c9c9c9;
+  padding: var(--spacing-lg) 0 0;
+  border-top: 5px solid var(--color-primary-end);
+}
+
+.footer-container {
+  display: grid;
+  grid-template-columns: 1.5fr repeat(3, 1fr);
+  gap: var(--spacing-lg);
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 var(--spacing-lg) var(--spacing-lg);
+}
+
+.footer-section h3 {
+  color: var(--color-primary-start);
+  font-size: 22px;
+  margin-bottom: var(--spacing-md);
+  padding-left: 0;
+  border-left: none;
+  border-bottom: 2px solid var(--color-primary-start);
+  display: inline-block;
+  padding-bottom: 5px;
+  letter-spacing: 0.5px;
+  font-weight: var(--font-weight-bold);
+}
+
+.footer-section p {
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.footer-section li {
+  margin: var(--spacing-sm) 0;
+  display: flex;
+  align-items: flex-start;
+}
+
+.footer-section i {
+  color: var(--color-primary-start);
+  margin-right: 10px;
+  font-size: 16px;
+  margin-top: 4px;
+  flex-shrink: 0;
+}
+
+.footer-section a {
+  color: #c9c9c9;
+  font-size: 15px;
+}
+
+.footer-section a:hover {
+  color: var(--color-accent);
+  padding-left: 8px;
+}
+
+.footer-bottom {
+  text-align: center;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding: var(--spacing-sm) 0;
+  font-size: 13px;
+  color: #888;
+  background-color: #0d0d0d;
+}
+
+/* =====================================================================
+  6. RESPONSIVE DESIGN: Mobile First & Breakpoints
+===================================================================== */
 @media (max-width: 992px) {
   .banner {
-    flex-direction: column;
-    padding: 10px 10px;
+    grid-template-columns: 1fr 2fr 1fr;
+    gap: var(--spacing-sm);
   }
 
-  .banner > div:nth-child(2) {
-    margin: 10px 0;
-  }
-
-  #divmenutrai {
-    width: 100%;
-    padding-right: 0;
-  }
-
-  .menutrai {
-    display: flex;
+  #menutrai .menutrai {
     flex-wrap: wrap;
     justify-content: center;
+    max-width: 500px;
   }
 
-  .menutrai li a {
-    padding: 8px 10px;
-    border-left: none;
-    border-bottom: 2px solid transparent;
-  }
-
-  .menutrai li a:hover {
-    transform: none;
-    border-left: none;
-    border-bottom: 2px solid var(--primary-color);
-  }
-
-  .topnav-list {
-    justify-content: center;
-    flex-wrap: wrap;
-  }
-
-  .topnav-list li {
-    margin: 5px 2px;
+  .menutrai-link {
+    font-size: 15px;
+    padding: 8px 0;
   }
 
   .footer-container {
-    flex-direction: column;
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 576px) {
+  .banner {
+    grid-template-columns: 1fr;
+    padding: 10px var(--spacing-sm);
   }
 
-  .footer-section {
-    width: 90%;
-    margin-left: auto;
-    margin-right: auto;
+  .logo-container,
+  .search-container {
+    justify-content: center;
+  }
+
+  .search-form {
+    max-width: 90%;
+    margin: 0 auto;
+  }
+
+  .menutrai-link {
+    font-size: 14px;
+  }
+
+  .topnav-list {
+    gap: var(--spacing-sm);
+  }
+
+  .footer-container {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-md);
+  }
+
+  .footer-section h3 {
+    font-size: 18px;
   }
 }

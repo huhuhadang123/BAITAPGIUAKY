@@ -73,7 +73,7 @@ const Home = () => {
       }
       return item;
     });
-    alert("ds2 đã thay đổi nhưng UI không cập nhật tự động!");
+    alert("ds2 đã fgdfg thay đổi nhưng UI không cập nhật tự động!");
   };
 
   return (
